@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="dmGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eab308" />
+      <stop offset="52%" stop-color="#c98b12" />
+      <stop offset="100%" stop-color="#855704" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#dmGold)" />
+  <path
+    d="M17 13 H35 L46 24 V48 A3.5 3.5 0 0 1 42.5 51.5 H17 A3.5 3.5 0 0 1 13.5 48 V16.5 A3.5 3.5 0 0 1 17 13 Z"
+    fill="#ffffff"
+  />
+  <path d="M35 13 V22 A2 2 0 0 0 37 24 H46 Z" fill="#fde68a" />
+  <path
+    d="M20.5 27.5 H31.5 M20.5 34.5 H36.5 M20.5 41.5 H28.5"
+    stroke="#b0780b"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <circle
+    cx="42.5"
+    cy="43.5"
+    r="11"
+    fill="#6b4506"
+    stroke="#ffffff"
+    stroke-width="3"
+  />
+  <path
+    d="M37.8 43.5 L41 46.7 L47.4 40.3"
+    fill="none"
+    stroke="#fef08a"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

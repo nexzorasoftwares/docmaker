@@ -1,0 +1,182 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Suspense } from "react";
+import {
+  CheckCircle2,
+  CreditCard,
+  FileCheck2,
+  Lock,
+  MessageCircle,
+  Phone,
+  UserCheck,
+  Zap,
+} from "lucide-react";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { PanApplicationWizard } from "@/components/PanApplicationWizard";
+import { JANTA_CONTACT } from "@/lib/constants";
+
+export default function ApplyPanPage() {
+  return (
+    <div className="min-h-screen flex flex-col bg-[#fdfaf0] text-[#2b1d04]">
+      <Navbar />
+
+      <main className="flex-1 space-y-10 pb-14">
+        {/* Top Hero Showcase */}
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#fbf1d6] via-white to-[#fef8e2] border-b border-amber-100">
+          <div className="mx-auto w-full max-w-7xl px-4 py-9 sm:px-6 lg:px-8 lg:py-11">
+            <div className="grid gap-8 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-white px-4 py-1 text-xs font-extrabold text-[#784f07] shadow-2xs">
+                  <CreditCard className="h-4 w-4 text-[#9a6507]" />
+                  DocMaker Online PAN Portal
+                </span>
+
+                <h1 className="font-serif text-3xl sm:text-5xl font-black tracking-tight text-[#2b1d04] leading-[1.08]">
+                  Apply Online for{" "}
+                  <span className="text-[#9a6507]">New PAN or Correction</span>
+                </h1>
+
+                <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+                  Complete your PAN application in 3 quick steps—fill your details,
+                  review &amp; submit directly on WhatsApp with all form info, and
+                  send your Aadhaar, photograph &amp; signature photos right inside
+                  WhatsApp.
+                </p>
+
+                <div className="flex flex-wrap gap-2.5 pt-1">
+                  <Link
+                    href="/services"
+                    className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-5 py-2 text-xs sm:text-sm font-bold text-[#784f07] hover:bg-amber-100 transition"
+                  >
+                    <FileCheck2 className="h-4 w-4 text-[#9a6507]" />
+                    All 14 Digital Services
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-3 gap-3 pt-1 max-w-lg">
+                  {[
+                    { icon: Zap, label: "Instant Order ID" },
+                    { icon: Lock, label: "Private Vault" },
+                    { icon: UserCheck, label: "WhatsApp Alert" },
+                  ].map((b) => (
+                    <div
+                      key={b.label}
+                      className="flex items-center gap-2 rounded-xl border border-amber-100 bg-white/90 px-3 py-2 text-xs font-bold text-[#784f07]"
+                    >
+                      <b.icon className="h-4 w-4 text-[#9a6507] shrink-0" />
+                      <span>{b.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <div className="rounded-3xl border border-amber-200 bg-white p-3 shadow-lg">
+                  <div className="relative h-56 sm:h-64 w-full overflow-hidden rounded-2xl">
+                    <Image
+                      src="/images/pan-digital-service.jpg"
+                      alt="Online PAN Card Application Portal"
+                      fill
+                      priority
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-white/95 backdrop-blur-xs border border-amber-100 p-3.5 shadow-sm flex items-center justify-between gap-3">
+                      <div>
+                        <div className="text-xs font-extrabold text-[#9a6507]">
+                          Authorized Processing
+                        </div>
+                        <div className="text-sm font-black text-slate-900">
+                          Protean (NSDL) &amp; UTIITSL
+                        </div>
+                      </div>
+                      <a
+                        href={`https://wa.me/${JANTA_CONTACT.primaryWhatsapp}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-full bg-[#9a6507] px-4 py-2 text-xs font-bold text-white hover:bg-[#855704] shrink-0"
+                      >
+                        WhatsApp Help
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* MAIN APPLICATION WORKSPACE + SIDEBAR GUIDE */}
+        <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-7 lg:grid-cols-12 items-start">
+            <div className="lg:col-span-8">
+              <Suspense
+                fallback={
+                  <div className="rounded-3xl border border-amber-200 bg-white p-10 text-center text-sm text-slate-500">
+                    Loading PAN application wizard...
+                  </div>
+                }
+              >
+                <PanApplicationWizard />
+              </Suspense>
+            </div>
+
+            {/* Sticky Guidance Sidebar */}
+            <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+              {/* Documents Required Reminder */}
+              <div className="rounded-3xl border border-amber-200 bg-white p-5 shadow-xs space-y-3">
+                <div className="text-sm font-black text-[#784f07]">
+                  Keep Ready Before Starting
+                </div>
+                <ul className="space-y-2 text-xs text-slate-700 font-medium">
+                  {[
+                    "Aadhaar Card (PDF / JPG / PNG, max 5MB)",
+                    "Recent Passport Size Photograph",
+                    "Signature on Plain White Paper",
+                    "Existing 10-digit PAN (for PAN Correction / Reprint)",
+                  ].map((doc) => (
+                    <li key={doc} className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-[#9a6507] shrink-0 mt-0.5" />
+                      <span>{doc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Direct Support Card */}
+              <div className="rounded-3xl bg-gradient-to-br from-[#6b4506] to-[#9a6507] p-6 text-white shadow-md space-y-4">
+                <div>
+                  <div className="text-base font-black">Need Assistance?</div>
+                  <p className="text-xs text-amber-100 mt-1 leading-relaxed">
+                    Stuck uploading documents or correcting details? Message DocMaker
+                    Wadala directly.
+                  </p>
+                </div>
+                <div className="space-y-2.5">
+                  <a
+                    href={`https://wa.me/${JANTA_CONTACT.primaryWhatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-black text-[#784f07] hover:bg-amber-50 transition"
+                  >
+                    <MessageCircle className="h-4 w-4 text-[#9a6507]" />
+                    Chat on WhatsApp
+                  </a>
+                  <a
+                    href={`tel:${JANTA_CONTACT.phones[0]}`}
+                    className="flex items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20 transition"
+                  >
+                    <Phone className="h-4 w-4" />
+                    Call {JANTA_CONTACT.phones[0]}
+                  </a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
